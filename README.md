@@ -33,7 +33,7 @@ The runner must be authenticated with Azure **before** this action runs. Use the
        --sku Standard_LRS
    ```
 
-2. **Create a Blob Container**
+2. **Create a Blob Container** (optional if you leave `create-container` enabled)
 
    ```bash
    az storage container create \
@@ -59,7 +59,7 @@ The runner must be authenticated with Azure **before** this action runs. Use the
 | `storage-account` | Yes | The name of the Azure Storage account. |
 | `container-name` | Yes | The name of the blob container to upload the artifact to. |
 | `run-id` | No | The workflow run ID used to namespace the artifact. Defaults to `github.run_id`. |
-| `create-container` | No | When `true`, create the blob container if it does not exist. Defaults to `false`. |
+| `create-container` | No | When `true`, create the blob container if it does not exist. Defaults to `true`. |
 
 ## Usage
 
@@ -79,6 +79,8 @@ The runner must be authenticated with Azure **before** this action runs. Use the
     storage-account: mystorageaccount
     container-name: artifacts
 ```
+
+The action now creates the container automatically when it is missing. Set `create-container: false` if you want it to fail instead.
 
 ## How It Works
 

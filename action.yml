@@ -26,7 +26,7 @@ inputs:
   create-container:
     description: 'When true, create the blob container if it does not exist. When false, fail with an error if the container is missing.'
     required: false
-    default: 'false'
+    default: 'true'
 
 runs:
   using: 'composite'
